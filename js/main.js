@@ -148,6 +148,7 @@ async function laadHomepage() {
     ]);
     const komend = komendeDiensten(agenda);
     laadSamenkomst(komend[0]);
+    laadUitgelichteDiensten(komend.slice(1).filter(item => isGevuld(item.melding)));
     laadAgendaLijst(komend.slice(1, 6));
     laadNieuwsLijst(nieuws);
   } catch (err) {
@@ -164,13 +165,38 @@ function laadSamenkomst(dienst) {
     return;
   }
 
+  container.innerHTML = samenkomstHTML(dienst);
+}
+
+// Diensten met een "melding" in agenda.json krijgen een eigen blok onder de
+// eerstvolgende samenkomst (bijv. een dienst op een andere locatie).
+function laadUitgelichteDiensten(diensten) {
+  const anker = document.getElementById('samenkomst');
+  if (!anker) return;
+  let vorige = anker;
+  diensten.forEach(dienst => {
+    const blok = document.createElement('div');
+    const thema = isGevuld(dienst.thema) ? ` samenkomst-blok--${dienst.thema.replace(/[^a-z-]/g, '')}` : '';
+    blok.className = `blok samenkomst-blok samenkomst-blok--uitgelicht${thema} fade-in fade-in-1`;
+    blok.innerHTML = samenkomstHTML(dienst);
+    vorige.after(blok);
+    vorige = blok;
+  });
+}
+
+function samenkomstHTML(dienst) {
   const d = formatDatum(dienst.datum);
   const heeftLocatie = isGevuld(dienst.locatie);
   const adresHTML = heeftLocatie && isGevuld(dienst.adres)
     ? `<a class="adres" href="${routeUrl(dienst)}" target="_blank" rel="noopener">${escapeHTML(dienst.adres)}</a>`
     : '';
 
-  container.innerHTML = `
+  const meldingHTML = isGevuld(dienst.melding)
+    ? `<p class="sk-melding">${escapeHTML(dienst.melding)}</p>`
+    : '';
+
+  return `
+    ${meldingHTML}
     <div class="samenkomst-body">
       <div class="datum-blok">
         <span class="dag">${d.dag}</span>

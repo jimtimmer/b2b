@@ -347,6 +347,87 @@ body.menu-open .menu-knop span:nth-child(3) { transform: translateY(-8px) rotate
 
 .samenkomst-blok .route-knop { align-self: center; flex-shrink: 0; }
 
+/* Uitgelichte dienst (bijv. andere locatie) */
+.samenkomst-blok--uitgelicht { box-shadow: var(--schaduw), inset 0 0 0 2px var(--goud); }
+
+.sk-melding {
+  display: inline-block;
+  background: var(--goud-zacht);
+  color: var(--inkt);
+  font-weight: 600;
+  font-size: 0.92rem;
+  border-radius: 999px;
+  padding: 0.35rem 0.9rem;
+  margin-bottom: 1rem;
+}
+
+/* Kerstthema (veld "thema": "kerst" in agenda.json) */
+.samenkomst-blok--kerst {
+  --kerstrood: #8E1B2C;
+  position: relative;
+  overflow: hidden;
+  box-shadow: var(--schaduw), inset 0 0 0 2px var(--kerstrood);
+  background-color: #FFFCF5;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cg fill='%23C9A227' fill-opacity='0.16'%3E%3Cpath d='M20 10l1.8 4.2 4.2 1.8-4.2 1.8L20 22l-1.8-4.2-4.2-1.8 4.2-1.8z'/%3E%3Cpath d='M85 45l1.2 2.8 2.8 1.2-2.8 1.2L85 53l-1.2-2.8-2.8-1.2 2.8-1.2z'/%3E%3Cpath d='M50 85l1.5 3.5 3.5 1.5-3.5 1.5L50 95l-1.5-3.5-3.5-1.5 3.5-1.5z'/%3E%3Ccircle cx='105' cy='100' r='1.6'/%3E%3Ccircle cx='60' cy='25' r='1.3'/%3E%3Ccircle cx='15' cy='60' r='1.3'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+.samenkomst-blok--kerst .samenkomst-body,
+.samenkomst-blok--kerst .sk-melding { position: relative; z-index: 1; }
+
+.samenkomst-blok--kerst .sk-melding {
+  background: var(--kerstrood);
+  color: #fff;
+}
+
+.samenkomst-blok--kerst .sk-melding::before {
+  content: "\2605";
+  color: var(--goud);
+  margin-right: 0.45rem;
+}
+
+.samenkomst-blok--kerst .datum-blok {
+  background: var(--kerstrood);
+  position: relative;
+}
+
+.samenkomst-blok--kerst .datum-blok::before {
+  content: "\2605";
+  position: absolute;
+  top: 0.35rem;
+  right: 0.5rem;
+  color: var(--goud);
+  font-size: 0.8rem;
+  line-height: 1;
+}
+
+.samenkomst-blok--kerst .route-knop {
+  color: var(--kerstrood);
+  border-color: var(--kerstrood);
+  background: #fff;
+}
+
+.samenkomst-blok--kerst .route-knop:hover {
+  background: var(--kerstrood);
+  color: #fff;
+}
+
+/* Hulsttakje rechtsboven, steekt door de rand heen */
+.samenkomst-blok--kerst { overflow: visible; }
+
+.samenkomst-blok--kerst::after {
+  content: "";
+  position: absolute;
+  top: -38px;
+  right: -30px;
+  width: 112px;
+  height: 112px;
+  z-index: 3;
+  pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg fill='%232F5D3A'%3E%3Cpath d='M48 52 C40 40 24 34 8 38 C13 42 12 47 6 49 C12 53 12 58 6 61 C22 66 40 62 48 52Z'/%3E%3Cpath d='M52 48 C60 36 62 20 56 6 C52 11 47 10 45 4 C41 10 36 10 33 5 C29 21 36 40 52 48Z' fill='%23255030'/%3E%3Cpath d='M54 54 C68 52 82 60 90 74 C84 74 82 79 84 85 C78 82 73 85 72 91 C60 82 52 68 54 54Z' fill='%233B7A47'/%3E%3C/g%3E%3Cg stroke='%23fff' stroke-opacity='0.25' stroke-width='1.2' fill='none'%3E%3Cpath d='M46 51 C34 46 22 45 12 47'/%3E%3Cpath d='M51 46 C48 34 46 22 46 10'/%3E%3Cpath d='M55 56 C66 62 74 70 80 80'/%3E%3C/g%3E%3Cg fill='%23B3172F'%3E%3Ccircle cx='50' cy='50' r='7'/%3E%3Ccircle cx='61' cy='45' r='6.2'/%3E%3Ccircle cx='57' cy='58' r='6'/%3E%3C/g%3E%3Cg fill='%23fff' fill-opacity='0.6'%3E%3Ccircle cx='47.8' cy='47.8' r='1.9'/%3E%3Ccircle cx='59' cy='43' r='1.7'/%3E%3Ccircle cx='55' cy='56' r='1.6'/%3E%3C/g%3E%3C/svg%3E") no-repeat center / contain;
+  filter: drop-shadow(0 8px 10px rgba(20, 30, 50, 0.25)) drop-shadow(0 2px 3px rgba(20, 30, 50, 0.18));
+  transform: rotate(8deg);
+}
+
 .onder-grid {
   display: grid;
   grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
@@ -761,6 +842,7 @@ details[open] > .agenda-maand-titel { margin-bottom: 0.75rem; }
   .datum-blok .mnd { margin-top: 0; }
   .samenkomst-info { flex-direction: column; gap: 1rem; align-self: stretch; }
   .samenkomst-blok .route-knop { align-self: flex-start; }
+  .samenkomst-blok--kerst::after { width: 84px; height: 84px; top: -30px; right: -10px; }
 
   .onder-grid { grid-template-columns: 1fr; }
 
