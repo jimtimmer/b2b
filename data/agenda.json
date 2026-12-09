@@ -291,15 +291,6 @@
       "adres": "Limburglaan 3, 2101 SB Heemstede"
     },
     {
-      "id": 33,
-      "datum": "2027-05-09",
-      "tijd": "10:00",
-      "titel": "Samenkomst",
-      "spreker": "Jelle Kop",
-      "locatie": "Petrakerk Heemstede",
-      "adres": "Limburglaan 3, 2101 SB Heemstede"
-    },
-    {
       "id": 29,
       "datum": "2027-05-30",
       "tijd": "10:00",
@@ -656,6 +647,24 @@
       "tijd": "10:00",
       "titel": "Samenkomst",
       "spreker": "Henk van Zon",
+      "locatie": "Petrakerk Heemstede",
+      "adres": "Limburglaan 3, 2101 SB Heemstede"
+    },
+    {
+      "id": 80,
+      "datum": "2027-05-23",
+      "tijd": "10:00",
+      "titel": "Samenkomst",
+      "spreker": "Dirk van Genderen",
+      "locatie": "Petrakerk Heemstede",
+      "adres": "Limburglaan 3, 2101 SB Heemstede"
+    },
+    {
+      "id": 81,
+      "datum": "2027-06-20",
+      "tijd": "10:00",
+      "titel": "Samenkomst",
+      "spreker": "Dirk van Genderen",
       "locatie": "Petrakerk Heemstede",
       "adres": "Limburglaan 3, 2101 SB Heemstede"
     }
