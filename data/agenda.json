@@ -667,6 +667,24 @@
       "spreker": "Dirk van Genderen",
       "locatie": "Petrakerk Heemstede",
       "adres": "Limburglaan 3, 2101 SB Heemstede"
+    },
+    {
+      "id": 82,
+      "datum": "2027-06-27",
+      "tijd": "10:00",
+      "titel": "Samenkomst",
+      "spreker": "Philip Spoelstra",
+      "locatie": "Petrakerk Heemstede",
+      "adres": "Limburglaan 3, 2101 SB Heemstede"
+    },
+    {
+      "id": 83,
+      "datum": "2027-09-26",
+      "tijd": "10:00",
+      "titel": "Samenkomst",
+      "spreker": "Philip Spoelstra",
+      "locatie": "Petrakerk Heemstede",
+      "adres": "Limburglaan 3, 2101 SB Heemstede"
     }
   ]
 }
